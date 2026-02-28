@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cosmos Neon">
+    <meta name="description" content="Neon Zodiac Astrology Experience">
+    
+    <title>✨ COSMOS NEON ✨</title>
+    
+    <style>
+        /* --- NEON CSS VARIABLES --- */
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-purple: #b026ff;
+            --neon-blue: #0066ff;
+            --neon-green: #39ff14;
+            --neon-yellow: #fff01f;
+            --neon-orange: #ff6600;
+            --dark-bg: #050505;
+            --darker-bg: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Courier New', monospace;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ANIMATED NEON GRID BACKGROUND --- */
+        .neon-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* --- FLOATING NEON ORBS --- */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 10s ease-in-out infinite;
+        }
+        .orb-1 { width: 300px; height: 300px; background: var(--neon-pink); top: 10%; left: -100px; animation-delay: 0s; }
+        .orb-2 { width: 250px; height: 250px; background: var(--neon-cyan); top: 40%; right: -80px; animation-delay: 2s; }
+        .orb-3 { width: 200px; height: 200px; background: var(--neon-purple); bottom: 20%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* --- GLITCH TEXT EFFECT --- */
+        .glitch {
+            position: relative;
+            color: #fff;
+            text-shadow: 
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-cyan);
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan); }
+            92% { text-shadow: 2px 0 var(--neon-pink), -2px 0 var(--neon-cyan); }
+            94% { text-shadow: -2px 0 var(--neon-pink), 2px 0 var(--neon-cyan); }
+            96% { text-shadow: 2px 0 var(--neon-cyan), -2px 0 var(--neon-pink); }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 { 
+            text-align: center; 
+            font-size: 2rem; 
+            margin-bottom: 5px; 
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            padding-top: 20px;
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 10px; }
+
+        /* --- NEON BUTTONS --- */
+        .neon-btn {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 15px 30px;
+            cursor: pointer;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            width: 100%;
+            max-width: 300px;
+            margin: 15px auto;
+            display: block;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            box-shadow: 
+                0 0 10px rgba(0, 255, 255, 0.3),
+                inset 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            transition: 0.5s;
+        }
+
+        .neon-btn:hover::before,
+        .neon-btn:active::before {
+            left: 100%;
+        }
+
+        .neon-btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                0 0 30px var(--neon-cyan),
+                inset 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* --- NEON CARDS --- */
+        .neon-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 
+                0 0 20px rgba(176, 38, 255, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* --- NAVIGATION --- */
+        .neon-nav { 
+            display: flex; 
+            justify-content: center; 
+            gap: 5px; 
+            margin-bottom: 25px; 
+            flex-wrap: wrap;
+            padding: 10px;
+        }
+
+        .neon-tab {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .neon-tab.active { 
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* --- SECTIONS --- */
+        .section { display: none; animation: neonFade 0.5s ease; }
+        .section.active { display: block; }
+
+        @keyframes neonFade {
+            from { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        /* --- NEON INPUTS --- */
+        .neon-input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .neon-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* --- ZODIAC RESULT CARDS --- */
+        .zodiac-result {
+            background: linear-gradient(135deg, rgba(176, 38, 255, 0.1), rgba(0, 255, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: neonPulse 3s infinite;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(176, 38, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.3); }
+        }
+
+        .zodiac-symbol {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px currentColor;
+            animation: symbolGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes symbolGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .zodiac-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        /* --- ELEMENT COLORS --- */
+        .fire { color: var(--neon-orange); border-color: var(--neon-orange); }
+        .earth { color: var(--neon-green); border-color: var(--neon-green); }
+        .air { color: var(--neon-cyan); border-color: var(--neon-cyan); }
+        .water { color: var(--neon-blue); border-color: var(--neon-blue); }
+
+        /* --- NEON TRAIT LIST --- */
+        .neon-list {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .neon-list li {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--neon-cyan);
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-list li::before {
+            content: '▸';
+            color: var(--neon-pink);
+            margin-right: 10px;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* --- COMPATIBILITY METER --- */
+        .neon-meter {
+            width: 100%;
+            height: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .neon-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+            width: 0%;
+            transition: width 1.5s ease;
+            box-shadow: 0 0 20px currentColor;
+            position: relative;
+        }
+
+        .neon-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8));
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(20px); }
+        }
+
+        .neon-score {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 30px currentColor;
+            margin: 15px 0;
+        }
+
+        /* --- HOROSCOPE CARDS --- */
+        .horoscope-card {
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(20,20,40,0.8));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .horoscope-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--neon-pink), var(--neon-cyan));
+            border-radius: 15px 0 0 15px;
+        }
+
+        .category-title {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- INSTALL PROMPT --- */
+        .install-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 15px;
+            padding: 20px;
+            display: none;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            max-width: 90%;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        /* --- SCANLINE EFFECT --- */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            opacity: 0.3;
+        }
+
+        /* --- MOBILE OPTIMIZATIONS --- */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.5rem; letter-spacing: 3px; }
+            .neon-tab { font-size: 0.65rem; padding: 8px 10px; }
+            .zodiac-symbol { font-size: 3rem; }
+            .zodiac-name { font-size: 1.4rem; }
+            .neon-score { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Effects -->
+    <div class="neon-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="glitch">✨ COSMOS ✨</h1>
+            <p style="text-align: center; color: var(--neon-pink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; text-shadow: 0 0 10px var(--neon-pink);">Neon Astrology</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="neon-nav">
+            <button class="neon-tab active" onclick="switchTab('core')">My Sign</button>
+            <button class="neon-tab" onclick="switchTab('natal')">Natal</button>
+            <button class="neon-tab" onclick="switchTab('compat')">Match</button>
+            <button class="neon-tab" onclick="switchTab('tarot')">Horoscope</button>
+        </nav>
+
+        <!-- SECTION 1: CORE ZODIAC -->
+        <div id="core" class="section active">
+            <div class="neon-card">
+                <h2>Discover Your Sign</h2>
+                <select id="monthInput" class="neon-input">
+                    <option value="">Select Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+                <input type="number" id="dayInput" class="neon-input" placeholder="Day (1-31)" min="1" max="31">
+                <input type="number" id="yearInput" class="neon-input" placeholder="Year (e.g. 1995)" min="1900" max="2099">
+                <button class="neon-btn" onclick="calculateCore()">Reveal Destiny</button>
+                <div id="coreResults"></div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: NATAL CHART -->
+        <div id="natal" class="section">
+            <div class="neon-card">
+                <h2>Natal Chart</h2>
+                <select id="natalMonth" class="neon-input">
+                    <option value="">Birth Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+                <input type="number" id="natalDay" class="neon-input" placeholder="Day" min="1" max="31">
+                <select id="natalTime" class="neon-input">
+                    <option value="dawn">12am - 6am</option>
+                    <option value="morning">6am - 12pm</option>
+                    <option value="afternoon">12pm - 6pm</option>
+                    <option value="evening">6pm - 12am</option>
+                </select>
+                <button class="neon-btn" onclick="calculateNatal()">Generate Chart</button>
+                <div id="natalResults"></div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: COMPATIBILITY -->
+        <div id="compat" class="section">
+            <div class="neon-card">
+                <h2>Cosmic Compatibility</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <p style="color: var(--neon-pink); font-size: 0.8rem; margin-bottom: 5px;">YOU</p>
+                        <select id="compatMonth1" class="neon-input" style="font-size: 14px;">
+                            <option value="">Month</option>
+                            <option value="1">Jan</option>
+                            <option value="2">Feb</option>
+                            <option value="3">Mar</option>
+                            <option value="4">Apr</option>
+                            <option value="5">May</option>
+                            <option value="6">Jun</option>
+                            <option value="7">Jul</option>
+                            <option value="8">Aug</option>
+                            <option value="9">Sep</option>
+                            <option value="10">Oct</option>
+                            <option value="11">Nov</option>
+                            <option value="12">Dec</option>
+                        </select>
+                        <input type="number" id="compatDay1" class="neon-input" placeholder="Day" min="1" max="31" style="font-size: 14px;">
+                    </div>
+                    <div>
+                        <p style="color: var(--neon-cyan); font-size: 0.8rem; margin-bottom: 5px;">PARTNER</p>
+                        <select id="compatMonth2" class="neon-input" style="font-size: 14px;">
+                            <option value="">Month</option>
+                            <option value="1">Jan</option>
+                            <option value="2">Feb</option>
+                            <option value="3">Mar</option>
+                            <option value="4">Apr</option>
+                            <option value="5">May</option>
+                            <option value="6">Jun</option>
+                            <option value="7">Jul</option>
+                            <option value="8">Aug</option>
+                            <option value="9">Sep</option>
+                            <option value="10">Oct</option>
+                            <option value="11">Nov</option>
+                            <option value="12">Dec</option>
+                        </select>
+                        <input type="number" id="compatDay2" class="neon-input" placeholder="Day" min="1" max="31" style="font-size: 14px;">
+                    </div>
+                </div>
+                <button class="neon-btn" onclick="calculateCompat()">Check Compatibility</button>
+                <div id="compatResults"></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: HOROSCOPE -->
+        <div id="tarot" class="section">
+            <div class="neon-card">
+                <h2>Daily Horoscope</h2>
+                <select id="horoscopeMonth" class="neon-input">
+                    <option value="">Your Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+                <input type="number" id="horoscopeDay" class="neon-input" placeholder="Day" min="1" max="31">
+                <button class="neon-btn" onclick="generateHoroscope()">Read Fortune</button>
+                <div id="horoscopeResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install Banner -->
+    <div id="installBanner" class="install-banner">
+        <p style="color: var(--neon-cyan); margin-bottom: 15px; text-shadow: 0 0 10px var(--neon-cyan);">✨ Add Cosmos to Home Screen?</p>
+        <button onclick="hideInstall()" style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 10px 20px; border-radius: 20px; margin-right: 10px;">Later</button>
+        <button onclick="installApp()" style="background: var(--neon-cyan); border: none; color: #000; padding: 10px 20px; border-radius: 20px; font-weight: bold; box-shadow: 0 0 20px var(--neon-cyan);">Install</button>
+    </div>
+
+    <script>
+        // ==========================================
+        // ZODIAC DATA WITH NEON COLORS
+        // ==========================================
+        const zodiacData = {
+            capricorn: { name: "Capricorn", symbol: "♑", dates: "Dec 22 - Jan 19", element: "Earth", modality: "Cardinal", planet: "Saturn", traits: ["Ambitious", "Disciplined", "Practical", "Patient"], color: "#39ff14", compatible: ["Taurus", "Virgo", "Scorpio"], luckyNumbers: [4, 8, 13, 22] },
+            aquarius: { name: "Aquarius", symbol: "♒", dates: "Jan 20 - Feb 18", element: "Air", modality: "Fixed", planet: "Uranus", traits: ["Progressive", "Original", "Independent", "Humanitarian"], color: "#00ffff", compatible: ["Gemini", "Libra", "Sagittarius"], luckyNumbers: [4, 7, 11, 22] },
+            pisces: { name: "Pisces", symbol: "♓", dates: "Feb 19 - Mar 20", element: "Water", modality: "Mutable", planet: "Neptune", traits: ["Compassionate", "Artistic", "Intuitive", "Gentle"], color: "#0066ff", compatible: ["Taurus", "Cancer", "Scorpio"], luckyNumbers: [3, 9, 12, 15] },
+            aries: { name: "Aries", symbol: "♈", dates: "Mar 21 - Apr 19", element: "Fire", modality: "Cardinal", planet: "Mars", traits: ["Courageous", "Determined", "Confident", "Enthusiastic"], color: "#ff6600", compatible: ["Leo", "Sagittarius", "Gemini"], luckyNumbers: [1, 8, 17] },
+            taurus: { name: "Taurus", symbol: "♉", dates: "Apr 20 - May 20", element: "Earth", modality: "Fixed", planet: "Venus", traits: ["Reliable", "Patient", "Practical", "Devoted"], color: "#39ff14", compatible: ["Virgo", "Capricorn", "Cancer"], luckyNumbers: [2, 6, 9, 12] },
+            gemini: { name: "Gemini", symbol: "♊", dates: "May 21 - Jun 20", element: "Air", modality: "Mutable", planet: "Mercury", traits: ["Gentle", "Affectionate", "Curious", "Adaptable"], color: "#00ffff", compatible: ["Libra", "Aquarius", "Aries"], luckyNumbers: [5, 7, 14, 23] },
+            cancer: { name: "Cancer", symbol: "♋", dates: "Jun 21 - Jul 22", element: "Water", modality: "Cardinal", planet: "Moon", traits: ["Tenacious", "Imaginative", "Loyal", "Emotional"], color: "#0066ff", compatible: ["Scorpio", "Pisces", "Taurus"], luckyNumbers: [2, 3, 15, 20] },
+            leo: { name: "Leo", symbol: "♌", dates: "Jul 23 - Aug 22", element: "Fire", modality: "Fixed", planet: "Sun", traits: ["Creative", "Passionate", "Generous", "Cheerful"], color: "#ff6600", compatible: ["Aries", "Sagittarius", "Gemini"], luckyNumbers: [1, 3, 10, 19] },
+            virgo: { name: "Virgo", symbol: "♍", dates: "Aug 23 - Sep 22", element: "Earth", modality: "Mutable", planet: "Mercury", traits: ["Loyal", "Analytical", "Kind", "Hardworking"], color: "#39ff14", compatible: ["Taurus", "Capricorn", "Cancer"], luckyNumbers: [5, 14, 15, 23] },
+            libra: { name: "Libra", symbol: "♎", dates: "Sep 23 - Oct 22", element: "Air", modality: "Cardinal", planet: "Venus", traits: ["Cooperative", "Diplomatic", "Gracious", "Fair"], color: "#00ffff", compatible: ["Gemini", "Aquarius", "Leo"], luckyNumbers: [4, 6, 13, 15] },
+            scorpio: { name: "Scorpio", symbol: "♏", dates: "Oct 23 - Nov 21", element: "Water", modality: "Fixed", planet: "Pluto", traits: ["Resourceful", "Brave", "Passionate", "Stubborn"], color: "#0066ff", compatible: ["Cancer", "Pisces", "Virgo"], luckyNumbers: [8, 11, 18, 22] },
+            sagittarius: { name: "Sagittarius", symbol: "♐", dates: "Nov 22 - Dec 21", element: "Fire", modality: "Mutable", planet: "Jupiter", traits: ["Generous", "Idealistic", "Funny", "Optimistic"], color: "#ff6600", compatible: ["Aries", "Leo", "Libra"], luckyNumbers: [3, 12, 21, 30] }
+        };
+
+        const chineseZodiac = ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat"];
+        const chineseEmojis = { "Rat": "🐀", "Ox": "🐂", "Tiger": "🐅", "Rabbit": "🐇", "Dragon": "🐉", "Snake": "🐍", "Horse": "🐎", "Goat": "🐐", "Monkey": "🐒", "Rooster": "🐓", "Dog": "🐕", "Pig": "🐖" };
+
+        const horoscopeMsgs = {
+            love: ["Romance electrifies the air today. Open your heart!", "A cosmic connection awaits. Trust the universe.", "Your aura attracts love effortlessly today.", "Passion ignites under these star alignments.", "Venus blesses your relationships today."],
+            career: ["Your ambition shines bright. Success is near!", "A golden opportunity approaches. Seize it!", "Your creative vision will revolutionize your work.", "Leadership comes naturally to you today.", "Professional triumph is written in the stars."],
+            health: ["Your energy vibrates at peak frequency today.", "Cosmic healing flows through your spirit.", "Movement and meditation align your chakras.", "Vitality surges through your being today.", "Listen to your body's wisdom today."],
+            luck: ["Fortune favors the bold. Take that risk!", "Your lucky number radiates cosmic power today.", "Unexpected abundance flows toward you.", "Serendipity is your companion today.", "The universe conspires in your favor."]
+        };
+
+        // ==========================================
+        // CORE FUNCTIONS
+        // ==========================================
+        
+        function getZodiacSign(month, day) {
+            if ((month == 1 && day <= 19) || (month == 12 && day >= 22)) return "capricorn";
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "aquarius";
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "pisces";
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "aries";
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "taurus";
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "gemini";
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "cancer";
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "leo";
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "virgo";
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "libra";
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "scorpio";
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "sagittarius";
+            return null;
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.neon-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.9);border:1px solid #ff00ff;color:#fff;padding:15px 25px;border-radius:25px;z-index:10000;font-size:0.9rem;box-shadow:0 0 20px #ff00ff;animation:fadeIn 0.3s;`;
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2500);
+        }
+
+        // ==========================================
+        // CALCULATORS
+        // ==========================================
+        
+        function calculateCore() {
+            const m = parseInt(document.getElementById('monthInput').value);
+            const d = parseInt(document.getElementById('dayInput').value);
+            const y = parseInt(document.getElementById('yearInput').value);
+            
+            if (!m || !d || !y) { showToast("Fill all fields!"); return; }
+            if (d < 1 || d > 31) { showToast("Invalid day!"); return; }
+            
+            const sign = getZodiacSign(m, d);
+            if (!sign) { showToast("Invalid date!"); return; }
+            
+            const data = zodiacData[sign];
+            const chinese = chineseZodiac[y % 12];
+            const elementClass = data.element.toLowerCase();
+            
+            document.getElementById('coreResults').innerHTML = `
+                <div class="zodiac-result ${elementClass}" style="border: 2px solid ${data.color}; box-shadow: 0 0 30px ${data.color}40;">
+                    <span class="zodiac-symbol" style="color: ${data.color};">${data.symbol}</span>
+                    <div class="zodiac-name" style="color: ${data.color};">${data.name}</div>
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-bottom: 15px;">
+                        ${data.dates} | ${data.element} | ${data.modality}
+                    </div>
+                    <div style="background: rgba(0,0,0,0.5); border-radius: 10px; padding: 15px; margin-bottom: 15px;">
+                        <p style="color: var(--neon-cyan); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Ruling Planet: ${data.planet}</p>
+                        <ul class="neon-list">
+                            ${data.traits.map(t => `<li style="border-left-color: ${data.color};">${t}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.8rem;">
+                        <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                            <span style="color: var(--neon-green);">Best:</span> ${data.compatible.join(", ")}
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                            <span style="color: var(--neon-yellow);">Lucky #:</span> ${data.luckyNumbers.join(", ")}
+                        </div>
+                    </div>
+                </div>
+                <div class="zodiac-result" style="border: 2px solid var(--neon-yellow); animation-delay: 0.2s;">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">${chineseEmojis[chinese]}</div>
+                    <div class="zodiac-name" style="color: var(--neon-yellow); font-size: 1.4rem;">Year of the ${chinese}</div>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 10px;">Chinese Zodiac</p>
+                </div>
+            `;
+        }
+
+        function calculateNatal() {
+            const m = parseInt(document.getElementById('natalMonth').value);
+            const d = parseInt(document.getElementById('natalDay').value);
+            const t = document.getElementById('natalTime').value;
+            
+            if (!m || !d) { showToast("Enter birth details!"); return; }
+            
+            const sun = getZodiacSign(m, d);
+            const sunData = zodiacData[sun];
+            
+            const moonSigns = { dawn: ["Cancer", "Pisces", "Scorpio"], morning: ["Leo", "Aries", "Sagittarius"], afternoon: ["Libra", "Gemini", "Aquarius"], evening: ["Capricorn", "Taurus", "Virgo"] };
+            const risingSigns = { dawn: "Cancer", morning: "Leo", afternoon: "Libra", evening: "Capricorn" };
+            
+            const moon = moonSigns[t][Math.floor(Math.random() * 3)];
+            const rising = risingSigns[t];
+            
+            document.getElementById('natalResults').innerHTML = `
+                <div class="zodiac-result" style="border: 2px solid ${sunData.color};">
+                    <p style="color: var(--neon-pink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;">☉ Sun Sign</p>
+                    <span class="zodiac-symbol" style="color: ${sunData.color}; font-size: 2.5rem;">${sunData.symbol}</span>
+                    <div class="zodiac-name" style="color: ${sunData.color}; font-size: 1.3rem;">${sunData.name}</div>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Your core identity & ego</p>
+                </div>
+                <div class="zodiac-result" style="border: 2px solid #b026ff; animation-delay: 0.15s;">
+                    <p style="color: #b026ff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;">☽ Moon Sign</p>
+                    <span class="zodiac-symbol" style="color: #b026ff; font-size: 2.5rem;">☽</span>
+                    <div class="zodiac-name" style="color: #b026ff; font-size: 1.3rem;">${moon}</div>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Your emotions & inner world</p>
+                </div>
+                <div class="zodiac-result" style="border: 2px solid #fff01f; animation-delay: 0.3s;">
+                    <p style="color: #fff01f; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;">↑ Rising Sign</p>
+                    <span class="zodiac-symbol" style="color: #fff01f; font-size: 2.5rem;">↑</span>
+                    <div class="zodiac-name" style="color: #fff01f; font-size: 1.3rem;">${rising}</div>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">Your mask & first impression</p>
+                </div>
+            `;
+        }
+
+        function calculateCompat() {
+            const m1 = parseInt(document.getElementById('compatMonth1').value);
+            const d1 = parseInt(document.getElementById('compatDay1').value);
+            const m2 = parseInt(document.getElementById('compatMonth2').value);
+            const d2 = parseInt(document.getElementById('compatDay2').value);
+            
+            if (!m1 || !d1 || !m2 || !d2) { showToast("Enter both dates!"); return; }
+            
+            const s1 = getZodiacSign(m1, d1);
+            const s2 = getZodiacSign(m2, d2);
+            const d1_ = zodiacData[s1];
+            const d2_ = zodiacData[s2];
+            
+            let score = 50;
+            if (d1_.element === d2_.element) score += 20;
+            if (d1_.compatible.includes(d2_.name)) score += 30;
+            if (d2_.compatible.includes(d1_.name)) score += 30;
+            
+            score = Math.min(100, score);
+            let color = score >= 80 ? "#ff00ff" : score >= 60 ? "#00ffff" : score >= 40 ? "#fff01f" : "#ff6600";
+            let text = score >= 80 ? "Cosmic Soulmates!" : score >= 60 ? "Electric Connection" : score >= 40 ? "Possible with Work" : "Challenging";
+            
+            document.getElementById('compatResults').innerHTML = `
+                <div class="neon-card" style="text-align: center; border-color: ${color};">
+                    <div style="display: flex; justify-content: space-around; margin-bottom: 20px;">
+                        <div>
+                            <div style="font-size: 2.5rem; color: ${d1_.color}; text-shadow: 0 0 20px ${d1_.color};">${d1_.symbol}</div>
+                            <div style="color: ${d1_.color}; font-size: 1rem;">${d1_.name}</div>
+                        </div>
+                        <div style="font-size: 2rem; color: ${color};">⚡</div>
+                        <div>
+                            <div style="font-size: 2.5rem; color: ${d2_.color}; text-shadow: 0 0 20px ${d2_.color};">${d2_.symbol}</div>
+                            <div style="color: ${d2_.color}; font-size: 1rem;">${d2_.name}</div>
+                        </div>
+                    </div>
+                    <div class="neon-score" style="color: ${color};">${score}%</div>
+                    <div style="color: ${color}; text-transform: uppercase; letter-spacing: 2px; font-size: 1rem; margin-bottom: 15px; text-shadow: 0 0 10px ${color};">${text}</div>
+                    <div class="neon-meter">
+                        <div class="neon-fill" style="width: ${score}%; background: linear-gradient(90deg, ${d1_.color}, ${d2_.color});" id="compatBar"></div>
+                    </div>
+                </div>
+            `;
+            setTimeout(() => document.getElementById('compatBar').style.width = score + '%', 100);
+        }
+
+        function generateHoroscope() {
+            const m = parseInt(document.getElementById('horoscopeMonth').value);
+            const d = parseInt(document.getElementById('horoscopeDay').value);
+            
+            if (!m || !d) { showToast("Enter your birth date!"); return; }
+            
+            const sign = getZodiacSign(m, d);
+            const data = zodiacData[sign];
+            const seed = new Date().getDate() + m + d;
+            
+            const getMsg = (cat) => horoscopeMsgs[cat][seed % 5];
+            const lucky = data.luckyNumbers[seed % data.luckyNumbers.length];
+            
+            document.getElementById('horoscopeResults').innerHTML = `
+                <div class="zodiac-result" style="border: 2px solid ${data.color}; text-align: left;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <span class="zodiac-symbol" style="color: ${data.color}; font-size: 2.5rem;">${data.symbol}</span>
+                        <div class="zodiac-name" style="color: ${data.color}; font-size: 1.3rem;">${data.name} Today</div>
+                    </div>
+                    
+                    <div class="horoscope-card">
+                        <div class="category-title" style="color: #ff00ff;">❤️ Love</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">${getMsg('love')}</p>
+                    </div>
+                    <div class="horoscope-card">
+                        <div class="category-title" style="color: #00ffff;">💼 Career</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">${getMsg('career')}</p>
+                    </div>
+                    <div class="horoscope-card">
+                        <div class="category-title" style="color: #39ff14;">🌟 Health</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">${getMsg('health')}</p>
+                    </div>
+                    <div class="horoscope-card">
+                        <div class="category-title" style="color: #fff01f;">🍀 Fortune</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.5;">${getMsg('luck')}</p>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-around; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; color: ${data.color}; font-weight: bold; text-shadow: 0 0 10px ${data.color};">${lucky}</div>
+                            <div style="color: rgba(255,255,255,0.5); font-size: 0.7rem; text-transform: uppercase;">Lucky #</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 30px; height: 30px; background: ${data.color}; border-radius: 50%; margin: 0 auto; box-shadow: 0 0 15px ${data.color};"></div>
+                            <div style="color: rgba(255,255,255,0.5); font-size: 0.7rem; text-transform: uppercase; margin-top: 5px;">Power</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.2rem; color: var(--neon-cyan);">${data.planet}</div>
+                            <div style="color: rgba(255,255,255,0.5); font-size: 0.7rem; text-transform: uppercase;">Planet</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // INSTALL FEATURES
+        // ==========================================
+        
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            setTimeout(() => document.getElementById('installBanner').style.display = 'block', 3000);
+        });
+
+        function hideInstall() {
+            document.getElementById('installBanner').style.display = 'none';
+        }
+
+        function installApp() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            if (isIOS) {
+                alert('📱 iPhone Install:\n\n1. Tap Share button (box with arrow)\n2. Scroll to "Add to Home Screen"\n3. Tap "Add"');
+            } else if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+            } else {
+                alert('📱 Android Install:\n\n1. Tap menu (3 dots)\n2. Select "Add to Home Screen"');
+            }
+            hideInstall();
+        }
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                self.addEventListener('install', e => self.skipWaiting());
+                self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response('Offline'))));
+            `)).catch(() => {});
+        }
+
+        console.log("✨ COSMOS NEON ACTIVATED ✨");
+    </script>
+</body>
+</html>
